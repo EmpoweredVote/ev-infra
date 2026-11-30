@@ -697,13 +697,14 @@ projects:
             # index.html already ignores messages from other origins; this
             # header is a second lock on the same door.
             # The frame-ancestors list is EV's own apps, named one by one (audit F6-02,
-            # founder decision 2026-11-29): no wildcard, no framer.empowered.vote, no
-            # localhost. It must match isAllowedOrigin in ev-context/index.html; a new
-            # app is added in both places.
+            # founder decision 2026-11-29): no wildcard, no framer.empowered.vote. It
+            # must match EV_APP_ORIGINS in ev-context/index.html; a new app is added in
+            # both places. localhost may frame it for development: the broker answers a
+            # local page only from a separate practice store, never the real data.
             headers:
               - path: /*
                 name: Content-Security-Policy
-                value: frame-ancestors https://empowered.vote https://www.empowered.vote https://alpha.empowered.vote https://compass.empowered.vote https://essentials.empowered.vote https://profile.empowered.vote https://app.empowered.vote https://login.empowered.vote https://accounts.empowered.vote https://civicspaces.empowered.vote https://ctc.empowered.vote https://badges.empowered.vote https://listening.empowered.vote https://quests.empowered.vote https://fallacyfinders.empowered.vote https://focusedcommunities.empowered.vote https://fc.empowered.vote https://otr.empowered.vote https://ontherecord.empowered.vote https://readrank.empowered.vote https://financials.empowered.vote https://tt.empowered.vote https://treasurytracker.empowered.vote; base-uri 'self'; object-src 'none'
+                value: frame-ancestors https://empowered.vote https://www.empowered.vote https://alpha.empowered.vote https://compass.empowered.vote https://essentials.empowered.vote https://profile.empowered.vote https://app.empowered.vote https://login.empowered.vote https://accounts.empowered.vote https://civicspaces.empowered.vote https://ctc.empowered.vote https://badges.empowered.vote https://listening.empowered.vote https://quests.empowered.vote https://fallacyfinders.empowered.vote https://focusedcommunities.empowered.vote https://fc.empowered.vote https://otr.empowered.vote https://ontherecord.empowered.vote https://readrank.empowered.vote https://financials.empowered.vote https://tt.empowered.vote https://treasurytracker.empowered.vote http://localhost:* http://127.0.0.1:*; base-uri 'self'; object-src 'none'
               - path: /*
                 name: Strict-Transport-Security
                 value: max-age=31536000
