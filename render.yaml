@@ -942,6 +942,33 @@ services:
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js pac-career-weekly
     envVars:
       - fromGroup: ev-jobs-shared
+  # Congressional leadership (ev-accounts src/lib/leadershipDrift): compares essentials.legislative_leadership_roles
+  # with congress-legislators, senate.gov, house.gov and clerk.house.gov. Writes a change only when congress-legislators
+  # AND the official page agree (six rules in plan.ts); ends old rows, never deletes. Mails JOB_HEALTH_ALERT_TO (else
+  # ADMIN_EMAIL) for every write, hold or difference; silent on a clean week. Weekly, Monday 13:30 UTC, after the
+  # daily 13:00 job-health check. Leadership turns over on 2027-01-03 (120th Congress) and sometimes mid-Congress.
+  - type: cron
+    runtime: node
+    name: ev-jobs-leadership-drift
+    plan: starter
+    region: oregon
+    schedule: 30 13 * * 1
+    repo: https://github.com/EmpoweredVote/ev-accounts
+    branch: master
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - backend/**
+    buildCommand: cd backend && npm install --include=dev && npm run build
+    startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js leadership-drift
+    envVars:
+      - fromGroup: ev-jobs-shared
+      # Same value as on ev-accounts-api (comma-separated). Without it the alert goes to ADMIN_EMAIL.
+      - key: JOB_HEALTH_ALERT_TO
+        sync: false
+      # "1" commits the writes. Unset (the default), the job runs them and rolls back: a dry run, mailed as such.
+      - key: LEADERSHIP_DRIFT_APPLY
+        sync: false
   - type: cron
     runtime: node
     name: ev-jobs-ocpf
