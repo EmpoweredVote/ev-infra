@@ -29,6 +29,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - civicspaces.empowered.vote
             renderSubdomainPolicy: enabled
@@ -117,6 +130,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - ctc.empowered.vote
             renderSubdomainPolicy: enabled
@@ -147,6 +173,22 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
+              - path: /*
+                name: Content-Security-Policy-Report-Only
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://snippet.maze.co; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co https://*.maze.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - compass.empowered.vote
             renderSubdomainPolicy: enabled
@@ -171,6 +213,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - badges.empowered.vote
             renderSubdomainPolicy: enabled
@@ -292,6 +347,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - quests.empowered.vote
             renderSubdomainPolicy: enabled
@@ -330,6 +398,18 @@ projects:
               - path: /coverage.json
                 name: Access-Control-Allow-Origin
                 value: '*'
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - essentials.empowered.vote
             renderSubdomainPolicy: enabled
@@ -367,6 +447,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - profile.empowered.vote
               - app.empowered.vote
@@ -397,6 +490,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - login.empowered.vote
               - accounts.empowered.vote
@@ -590,10 +696,20 @@ projects:
             # Only EV sites (and local dev) may embed this page in a frame.
             # index.html already ignores messages from other origins; this
             # header is a second lock on the same door.
+            # The frame-ancestors list is EV's own apps, named one by one (audit F6-02,
+            # founder decision 2026-11-29): no wildcard, no framer.empowered.vote, no
+            # localhost. It must match isAllowedOrigin in ev-context/index.html; a new
+            # app is added in both places.
             headers:
               - path: /*
                 name: Content-Security-Policy
-                value: frame-ancestors https://empowered.vote https://*.empowered.vote http://localhost:* http://127.0.0.1:*
+                value: frame-ancestors https://empowered.vote https://www.empowered.vote https://alpha.empowered.vote https://compass.empowered.vote https://essentials.empowered.vote https://profile.empowered.vote https://app.empowered.vote https://login.empowered.vote https://accounts.empowered.vote https://civicspaces.empowered.vote https://ctc.empowered.vote https://badges.empowered.vote https://listening.empowered.vote https://quests.empowered.vote https://fallacyfinders.empowered.vote https://focusedcommunities.empowered.vote https://fc.empowered.vote https://otr.empowered.vote https://ontherecord.empowered.vote https://readrank.empowered.vote https://financials.empowered.vote https://tt.empowered.vote https://treasurytracker.empowered.vote; base-uri 'self'; object-src 'none'
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
             domains:
               - ev-context.empowered.vote
             renderSubdomainPolicy: enabled
@@ -631,6 +747,19 @@ projects:
               - type: redirect
                 source: /terms
                 destination: https://empowered.vote/privacy
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - empowered.vote
               - alpha.empowered.vote
@@ -649,6 +778,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - fallacyfinders.empowered.vote
             renderSubdomainPolicy: enabled
@@ -700,6 +842,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - focusedcommunities.empowered.vote
               - fc.empowered.vote
@@ -734,6 +889,19 @@ projects:
               - type: rewrite
                 source: /admin/meetings/*
                 destination: /admin/meetings/view/index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - otr.empowered.vote
               - ontherecord.empowered.vote
@@ -759,6 +927,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - readrank.empowered.vote
             renderSubdomainPolicy: enabled
@@ -785,6 +966,19 @@ projects:
               - type: rewrite
                 source: /*
                 destination: /index.html
+            headers:
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Content-Security-Policy
+                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - financials.empowered.vote
               - tt.empowered.vote
