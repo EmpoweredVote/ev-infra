@@ -882,7 +882,10 @@ services:
         sync: false
   # member-ids first (ev-accounts #1555): every sitting state legislator's Open States id, matched by seat from
   # data.openstates.org (public, no key), so a new member's id lands before that week's votes. Adds only.
-  # local-record runs last: the weekly city council vote record (Bloomington, IN; ev-accounts #1622). It reads only
+  # record-topics runs after local-record: it tags the week's new and changed bills with Compass topics
+  # (ev-accounts CA_0440). Federal bills come from the CRS subject map; state and council bills from the model
+  # (claude-sonnet-5-5), at most RECORD_TOPICS_MAX_MODEL_CALLS (default 3000) a run. Needs ANTHROPIC_API_KEY.
+  # local-record: the weekly city council vote record (Bloomington, IN; ev-accounts #1622). It reads only
   # cities with enabled: true in backend/data/local-record/cities.json, and exits non-zero when it logs a NEW exception.
   - type: cron
     runtime: node
@@ -894,9 +897,13 @@ services:
     branch: master
     autoDeployTrigger: commit
     buildCommand: cd backend && npm install --include=dev && npx tsc
-    startCommand: cd backend && node dist/jobs/run.js member-ids; m=$?; node dist/jobs/run.js legiscan; a=$?; node dist/jobs/run.js federal-bills; b=$?; node dist/jobs/run.js federal-votes; c=$?; node dist/jobs/run.js local-record; l=$?; [ "$m$a$b$c$l" = 00000 ]
+    startCommand: cd backend && node dist/jobs/run.js member-ids; m=$?; node dist/jobs/run.js legiscan; a=$?; node dist/jobs/run.js federal-bills; b=$?; node dist/jobs/run.js federal-votes; c=$?; node dist/jobs/run.js local-record; l=$?; node dist/jobs/run.js record-topics; t=$?; [ "$m$a$b$c$l$t" = 000000 ]
     envVars:
       - fromGroup: ev-jobs-shared
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: RECORD_TOPICS_MODEL_PUBLISH
+        value: "1"
       - key: LEGISCAN_FORCE
         sync: false
       - key: LEGISCAN_STATES
