@@ -183,12 +183,12 @@ projects:
               - path: /*
                 name: X-Frame-Options
                 value: DENY
+              # Enforced since 2026-11-29 (audit F6-03). It ran report-only first: across 9
+              # compass pages the only violations were two inline scripts, moved to files by
+              # CompassV2 #164. frame-src allows *.maze.co so a Maze survey prompt can open.
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://snippet.maze.co; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co https://*.maze.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://snippet.maze.co; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co https://*.maze.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://*.maze.co; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - compass.empowered.vote
             renderSubdomainPolicy: enabled
