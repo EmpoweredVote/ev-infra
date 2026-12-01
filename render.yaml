@@ -41,13 +41,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://api.weather.gov; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://api.weather.gov; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - civicspaces.empowered.vote
             renderSubdomainPolicy: enabled
@@ -148,13 +142,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - ctc.empowered.vote
             renderSubdomainPolicy: enabled
@@ -237,13 +225,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - badges.empowered.vote
             renderSubdomainPolicy: enabled
@@ -377,13 +359,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - quests.empowered.vote
             renderSubdomainPolicy: enabled
@@ -433,13 +409,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://snippet.maze.co; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://*.maze.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://*.maze.co; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://snippet.maze.co; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://*.maze.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://*.maze.co; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - essentials.empowered.vote
             renderSubdomainPolicy: enabled
@@ -489,13 +459,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - profile.empowered.vote
               - app.empowered.vote
@@ -538,13 +502,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - login.empowered.vote
               - accounts.empowered.vote
@@ -746,13 +704,7 @@ projects:
             headers:
               - path: /*
                 name: Content-Security-Policy
-                value: frame-ancestors https://empowered.vote https://www.empowered.vote https://alpha.empowered.vote https://compass.empowered.vote https://essentials.empowered.vote https://profile.empowered.vote https://app.empowered.vote https://login.empowered.vote https://accounts.empowered.vote https://civicspaces.empowered.vote https://ctc.empowered.vote https://badges.empowered.vote https://listening.empowered.vote https://quests.empowered.vote https://fallacyfinders.empowered.vote https://focusedcommunities.empowered.vote https://fc.empowered.vote https://otr.empowered.vote https://ontherecord.empowered.vote https://readrank.empowered.vote https://financials.empowered.vote https://tt.empowered.vote https://treasurytracker.empowered.vote http://localhost:* http://127.0.0.1:*; base-uri 'self'; object-src 'none'
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''none''; script-src ''self''; connect-src ''none''; img-src ''self''; base-uri ''none''; object-src ''none'''
+                value: 'default-src ''none''; script-src ''self''; connect-src ''none''; img-src ''self''; frame-ancestors https://empowered.vote https://www.empowered.vote https://alpha.empowered.vote https://compass.empowered.vote https://essentials.empowered.vote https://profile.empowered.vote https://app.empowered.vote https://login.empowered.vote https://accounts.empowered.vote https://civicspaces.empowered.vote https://ctc.empowered.vote https://badges.empowered.vote https://listening.empowered.vote https://quests.empowered.vote https://fallacyfinders.empowered.vote https://focusedcommunities.empowered.vote https://fc.empowered.vote https://otr.empowered.vote https://ontherecord.empowered.vote https://readrank.empowered.vote https://financials.empowered.vote https://tt.empowered.vote https://treasurytracker.empowered.vote http://localhost:* http://127.0.0.1:*; base-uri ''none''; object-src ''none'''
               - path: /*
                 name: Strict-Transport-Security
                 value: max-age=31536000
@@ -808,13 +760,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://widgets.givebutter.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://widgets.givebutter.com https://givebutter.com; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://givebutter.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://widgets.givebutter.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://widgets.givebutter.com https://givebutter.com; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://givebutter.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - empowered.vote
               - alpha.empowered.vote
@@ -845,13 +791,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - fallacyfinders.empowered.vote
             renderSubdomainPolicy: enabled
@@ -915,13 +855,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - focusedcommunities.empowered.vote
               - fc.empowered.vote
@@ -966,15 +900,14 @@ projects:
               - path: /*
                 name: X-Frame-Options
                 value: DENY
+              # Enforced since 2026-12 (audit F6-03). 'unsafe-inline' stays in this header on purpose:
+              # a Next.js static export carries per-page inline bootstrap scripts, so the strict
+              # script rule is a <meta> CSP with each page's hashes, written at build time
+              # (on-the-record web/scripts/csp-meta.mjs). Both policies apply; the meta one blocks.
+              # media and connect are open to https: because video hosts come from meeting data.
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' ''unsafe-inline'' https://*.posthog.com https://www.youtube.com; connect-src ''self'' https:; img-src ''self'' data: blob: https:; media-src ''self'' blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://www.youtube.com https://www.youtube-nocookie.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' ''unsafe-inline'' https://*.posthog.com https://www.youtube.com; connect-src ''self'' https:; img-src ''self'' data: blob: https:; media-src ''self'' blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://www.youtube.com https://www.youtube-nocookie.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - otr.empowered.vote
               - ontherecord.empowered.vote
@@ -1012,13 +945,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - readrank.empowered.vote
             renderSubdomainPolicy: enabled
@@ -1057,13 +984,7 @@ projects:
                 value: DENY
               - path: /*
                 name: Content-Security-Policy
-                value: 'frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
-              # Script policy trial (audit F6-03), report-only: the browser reports what it
-              # would block and blocks nothing. Built from what the site loads; enforced once
-              # a fresh tab shows no violations, as the compass was (ev-infra #18).
-              - path: /*
-                name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://js.givebutter.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://givebutter.com https://*.givebutter.com; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://givebutter.com https://*.givebutter.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://js.givebutter.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://givebutter.com https://*.givebutter.com; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://givebutter.com https://*.givebutter.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; frame-ancestors ''none''; base-uri ''self''; object-src ''none'''
             domains:
               - financials.empowered.vote
               - tt.empowered.vote
