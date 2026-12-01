@@ -736,11 +736,11 @@ projects:
             previews:
               generation: 'off'
             # Only EV sites (and local dev) may embed this page in a frame.
-            # index.html already ignores messages from other origins; this
+            # broker.js already ignores messages from other origins; this
             # header is a second lock on the same door.
             # The frame-ancestors list is EV's own apps, named one by one (audit F6-02,
             # founder decision 2026-11-29): no wildcard, no framer.empowered.vote. It
-            # must match EV_APP_ORIGINS in ev-context/index.html; a new app is added in
+            # must match EV_APP_ORIGINS in ev-context/broker.js; a new app is added in
             # both places. localhost may frame it for development: the broker answers a
             # local page only from a separate practice store, never the real data.
             headers:
@@ -752,7 +752,7 @@ projects:
               # a fresh tab shows no violations, as the compass was (ev-infra #18).
               - path: /*
                 name: Content-Security-Policy-Report-Only
-                value: 'default-src ''none''; script-src ''self''; connect-src ''self''; base-uri ''none''; object-src ''none'''
+                value: 'default-src ''none''; script-src ''self''; connect-src ''none''; img-src ''self''; base-uri ''none''; object-src ''none'''
               - path: /*
                 name: Strict-Transport-Security
                 value: max-age=31536000
@@ -814,7 +814,7 @@ projects:
               # a fresh tab shows no violations, as the compass was (ev-infra #18).
               - path: /*
                 name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://www.youtube.com https://www.youtube-nocookie.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://widgets.givebutter.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://widgets.givebutter.com https://givebutter.com; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://givebutter.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
             domains:
               - empowered.vote
               - alpha.empowered.vote
@@ -974,7 +974,7 @@ projects:
               # a fresh tab shows no violations, as the compass was (ev-infra #18).
               - path: /*
                 name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' ''unsafe-inline'' https://*.posthog.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://www.youtube.com https://www.youtube-nocookie.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' ''unsafe-inline'' https://*.posthog.com https://www.youtube.com; connect-src ''self'' https:; img-src ''self'' data: blob: https:; media-src ''self'' blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://www.youtube.com https://www.youtube-nocookie.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
             domains:
               - otr.empowered.vote
               - ontherecord.empowered.vote
@@ -1063,7 +1063,7 @@ projects:
               # a fresh tab shows no violations, as the compass was (ev-infra #18).
               - path: /*
                 name: Content-Security-Policy-Report-Only
-                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://js.givebutter.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://*.givebutter.com; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://givebutter.com https://*.givebutter.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
+                value: 'default-src ''self''; script-src ''self'' https://*.posthog.com https://js.givebutter.com; connect-src ''self'' https://*.empowered.vote https://*.posthog.com https://*.supabase.co wss://*.supabase.co https://gq2nohazl3447rhtau34o6yqs40vpude.lambda-url.us-east-1.on.aws https://givebutter.com https://*.givebutter.com; img-src ''self'' data: blob: https:; style-src ''self'' ''unsafe-inline'' https://fonts.googleapis.com; font-src ''self'' data: https://fonts.gstatic.com; frame-src https://ev-context.empowered.vote https://givebutter.com https://*.givebutter.com; form-action ''self'' https://login.empowered.vote https://accounts.empowered.vote; base-uri ''self''; object-src ''none'''
             domains:
               - financials.empowered.vote
               - tt.empowered.vote
