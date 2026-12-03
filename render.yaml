@@ -1188,6 +1188,28 @@ services:
         sync: false
   - type: cron
     runtime: node
+    # The daily job-health alarm (ev-accounts lib/jobHealth.ts). Was pg_cron `ev-job-health` over HTTP; moved here so a
+    # run that cannot send its alert email (a revoked Resend key, ev-cto watchlist #110) exits 1 and Render's failure
+    # email reaches the admins. ev-accounts CA_0457 unschedules the pg_cron job after this has run green once.
+    name: ev-jobs-job-health
+    plan: starter
+    region: oregon
+    schedule: 0 13 * * *
+    repo: https://github.com/EmpoweredVote/ev-accounts
+    branch: master
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - backend/**
+    buildCommand: cd backend && npm install --include=dev && npm run build
+    startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js job-health
+    envVars:
+      - fromGroup: ev-jobs-shared
+      # Same value as on ev-accounts-api (comma-separated). Without it the alert goes to ADMIN_EMAIL.
+      - key: JOB_HEALTH_ALERT_TO
+        sync: false
+  - type: cron
+    runtime: node
     name: ev-jobs-ocpf
     plan: starter
     region: oregon
