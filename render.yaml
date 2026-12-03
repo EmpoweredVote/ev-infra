@@ -473,6 +473,8 @@ projects:
                 sync: false
               - key: VITE_EMBEDDED_AUTH
                 sync: false
+              - key: VITE_SIGNUP_REDESIGN
+                sync: false
               - key: VITE_WORKOS_CLIENT_ID
                 sync: false
           - type: web
@@ -541,6 +543,8 @@ projects:
               - key: VITE_AUTHKIT_ONLY
                 sync: false
               - key: VITE_EMBEDDED_AUTH
+                sync: false
+              - key: VITE_SIGNUP_REDESIGN
                 sync: false
               - key: VITE_WORKOS_CLIENT_ID
                 sync: false
@@ -650,6 +654,8 @@ projects:
               - key: REDIS_URL
                 sync: false
               - key: RESEND_API_KEY
+                sync: false
+              - key: SIGNUP_REDESIGN
                 sync: false
               - key: SUPABASE_ANON_KEY
                 sync: false
