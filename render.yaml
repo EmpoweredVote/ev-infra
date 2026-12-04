@@ -580,6 +580,8 @@ projects:
                 sync: false
               - key: ADMIN_SERVICE_KEY
                 sync: false
+              - key: ANALYTICS_ID_SECRET
+                sync: false
               - key: ANTHROPIC_API_KEY
                 sync: false
               - key: AUTHKIT_PRIMARY
