@@ -760,6 +760,13 @@ projects:
               - type: redirect
                 source: /terms
                 destination: https://empowered.vote/privacy
+              # /briefing is a directory. Served bare it returns 200 with no redirect, so the
+              # page's base URL is /briefing and its relative <script src> tags resolve to the
+              # site root, 404, and are refused. Nothing on the page runs. Relative destination
+              # on purpose: alpha.empowered.vote must stay on its own host.
+              - type: redirect
+                source: /briefing
+                destination: /briefing/
             headers:
               - path: /*
                 name: Strict-Transport-Security
