@@ -1223,6 +1223,28 @@ services:
         sync: false
   - type: cron
     runtime: node
+    # Monthly funder reach report (ev-cto decision 0043, ev-accounts lib/reachReportJob.ts): members by county and
+    # visits by place for the month that just ended, emailed to JOB_HEALTH_ALERT_TO. A run that cannot send exits 1,
+    # so Render's failure email reaches the admins. 1st of the month, 14:00 UTC (9-10am Eastern).
+    name: ev-jobs-reach-report
+    plan: starter
+    region: oregon
+    schedule: 0 14 1 * *
+    repo: https://github.com/EmpoweredVote/ev-accounts
+    branch: master
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - backend/**
+    buildCommand: cd backend && npm install --include=dev && npm run build
+    startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js reach-report
+    envVars:
+      - fromGroup: ev-jobs-shared
+      # Same value as on ev-jobs-job-health (comma-separated). Without it the report goes to ADMIN_EMAIL.
+      - key: JOB_HEALTH_ALERT_TO
+        sync: false
+  - type: cron
+    runtime: node
     name: ev-jobs-ocpf
     plan: starter
     region: oregon
