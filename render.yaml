@@ -259,6 +259,8 @@ projects:
                 sync: false
               - key: DEEPGRAM_API_KEY
                 sync: false
+              - key: EGRESS_SWEEP
+                sync: false
               - key: JWKS_URL
                 sync: false
               - key: LIVEKIT_API_KEY
