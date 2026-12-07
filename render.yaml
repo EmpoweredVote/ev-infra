@@ -563,6 +563,9 @@ projects:
             branch: master
             rootDir: backend
             autoDeployTrigger: commit
+            buildFilter:
+              paths:
+                - backend/**
             buildCommand: npm install --include=dev && npm run build
             startCommand: node --dns-result-order=verbatim dist/index.js
             healthCheckPath: /api/health
