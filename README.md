@@ -52,10 +52,35 @@ window and were each rebuilt more than 300 times.
 Before adding a cron, or widening a build filter, know that the cost is
 multiplied by every other service watching the same paths.
 
-⚠️ **`ev-jobs-legiscan` carries no `buildFilter` at all**, so it also rebuilds on
-`admin/` and `app/` commits that cannot affect it — 372 builds against 336 for
-its filtered neighbours over the same window. It is the one cron still missing
-the filter the other twelve carry.
+`ev-jobs-legiscan` carried no `buildFilter` at all until 2026-12-09 — 372 builds
+against 336 for its filtered neighbours over the same window. It has one now,
+redundant while its auto-deploy is off but kept so restoring auto-deploy cannot
+restore the bug with it.
+
+### Five crons deploy deliberately, not on every commit
+
+`ev-jobs-ocpf`, `ev-jobs-la-county-netfile`, `ev-jobs-reach-report`,
+`ev-jobs-pac-career-weekly` and `ev-jobs-legiscan` carry
+`autoDeployTrigger: 'off'`. Each runs weekly or monthly, and each was being
+rebuilt more than 300 times per single run.
+
+**The trade is explicit: they now run whatever code they were last deployed
+with.** A fix to one of these jobs does not reach production until someone
+deploys it. Deploy before the next run — the dashboard's **Manual Deploy →
+Deploy latest commit**, or:
+
+```bash
+curl -X POST -H "Authorization: Bearer $RENDER_API_KEY" \
+  https://api.render.com/v1/services/<cron-id>/deploys
+```
+
+If a job of this group is changed and nobody deploys it, it runs stale on its
+next schedule and `ev-jobs-job-health` will not catch it: that alarm checks
+whether a job ran, not which commit it ran. Deploying is the only guard.
+
+The remaining eight crons run hourly or daily and keep `autoDeployTrigger:
+commit`, because the window in which they would run stale is the same window
+in which nobody would notice.
 
 ### Static sites: filter by exception, not by inclusion
 
