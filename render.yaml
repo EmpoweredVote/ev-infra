@@ -1325,10 +1325,19 @@ services:
     name: ev-jobs-trivia-pipeline
     plan: starter
     region: oregon
-    schedule: 0 7 * * *
+    # WEEKLY since 2026-12-09, was daily (0 7 * * *). Each run calls Anthropic and OpenAI
+    # to generate questions, so the cost is per RUN, not per build. Measured 2026-12-09:
+    # 852 questions made in 30 days into a pool of 3,306 active, the draft throttle never
+    # fired once in 21 days, and trivia.player_stats held 4 rows. Weekly still adds ~50 a
+    # month. Revisit the cadence when Civic Trivia has players, not before.
+    schedule: 0 7 * * 1
     repo: https://github.com/EmpoweredVote/ev-accounts
     branch: master
-    autoDeployTrigger: commit
+    # Deploy it deliberately before Monday. Auto-deploy OFF so a commit to backend/**
+    # does not rebuild it: 337 builds against 8 runs, 1 to 9 December 2026. Safe here
+    # because backend/src/trivia/ took ONE commit in November and one in December.
+    # See README, "One commit to ev-accounts is fourteen builds".
+    autoDeployTrigger: 'off'
     buildFilter:
       paths:
         - backend/**
