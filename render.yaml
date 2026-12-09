@@ -165,6 +165,17 @@ projects:
             repo: https://github.com/EmpoweredVote/CompassV2
             branch: main
             autoDeployTrigger: commit
+            buildFilter:
+              # The app is the repo root here, so this filters by exception rather than
+              # by inclusion like the ev-accounts services above: a path left off this
+              # list still deploys. The other direction would mean a new top-level
+              # config file silently never reaching production.
+              ignoredPaths:
+                - smoke/**
+                - docs/**
+                - .planning/**
+                - .github/**
+                - "*.md"
             buildCommand: npm install; npm run build
             staticPublishPath: dist
             previews:
