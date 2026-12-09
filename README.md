@@ -57,10 +57,10 @@ against 336 for its filtered neighbours over the same window. It has one now,
 redundant while its auto-deploy is off but kept so restoring auto-deploy cannot
 restore the bug with it.
 
-### Five crons deploy deliberately, not on every commit
+### Six crons deploy deliberately, not on every commit
 
 `ev-jobs-ocpf`, `ev-jobs-la-county-netfile`, `ev-jobs-reach-report`,
-`ev-jobs-pac-career-weekly` and `ev-jobs-legiscan` carry
+`ev-jobs-pac-career-weekly`, `ev-jobs-legiscan` and `ev-jobs-trivia-pipeline` carry
 `autoDeployTrigger: 'off'`. Each runs weekly or monthly, and each was being
 rebuilt more than 300 times per single run.
 
@@ -78,7 +78,7 @@ If a job of this group is changed and nobody deploys it, it runs stale on its
 next schedule and `ev-jobs-job-health` will not catch it: that alarm checks
 whether a job ran, not which commit it ran. Deploying is the only guard.
 
-The remaining eight crons run hourly or daily and keep `autoDeployTrigger:
+The remaining seven crons run hourly or daily and keep `autoDeployTrigger:
 commit`, because the window in which they would run stale is the same window
 in which nobody would notice.
 
