@@ -57,6 +57,53 @@ against 336 for its filtered neighbours over the same window. It has one now,
 redundant while its auto-deploy is off but kept so restoring auto-deploy cannot
 restore the bug with it.
 
+### Migrations and scripts do not trigger a build
+
+The fourteen `backend/**` services also carry:
+
+```yaml
+    buildFilter:
+      paths:
+        - backend/**
+      ignoredPaths:
+        - backend/migrations/**
+        - backend/scripts/**
+```
+
+A build is triggered when at least one changed file matches `paths` and is **not**
+matched by `ignoredPaths` — ignoring a path takes precedence over including it.
+So a commit touching a migration *and* `backend/src` still builds; one touching
+only migrations does not. Neither directory holds code any of these services runs:
+
+- **`backend/migrations/**`** is SQL applied out of band. There is no
+  `preDeployCommand` anywhere in this file and no migration step in any
+  `buildCommand`, so a deploy has never been what applies a migration.
+- **`backend/scripts/**`** is outside `backend/tsconfig.json`'s
+  `rootDir: ./src`, so it is never compiled into `dist`. Every cron runs
+  `dist/jobs/run.js <name>`; none invokes it.
+
+It is worth the two lines: **128 of the 361 commits touching `backend/**` in
+December 2026 — 35% — touched only these two directories**, and each one was
+rebuilding fourteen services.
+
+#### `backend/data/**` must never be added to that list
+
+It looks like the same kind of directory and it is not. **It is read at run time
+from the built image**, so excluding it would leave a cron running against a
+stale copy with nothing to show for it:
+
+| file | reads |
+|---|---|
+| `src/lib/openstates/crosswalk.ts` | `backend/data/bill-history/session-crosswalk.tsv` |
+| `src/lib/legiscan/diskHistory.ts` | `backend/data/bill-history/legiscan-corrections.tsv` |
+| `src/lib/localRecord/refresh.ts` | `backend/data/local-record/<city>/names.json` |
+| `src/lib/essentialsLegislativeService.ts` | `backend/data/local-record/cities.json` |
+
+The tempting wider filter — "skip anything outside `backend/src`" — would cover
+63% of December's commits instead of 35%, and would silently break
+`ev-jobs-legiscan`. Before widening a filter, check what the service reads at
+run time, not just what it compiles.
+
 ### Six crons deploy deliberately, not on every commit
 
 `ev-jobs-ocpf`, `ev-jobs-la-county-netfile`, `ev-jobs-reach-report`,
@@ -89,7 +136,9 @@ service whose app is the **repo root**, an inclusion list has to name every
 root-level config, and the day someone adds one it silently stops reaching
 production. A path left off `ignoredPaths` still deploys, so the worst case is
 a build you meant to skip. Use `paths` where the service is one subdirectory of
-a monorepo, as the ev-accounts services do, and `ignoredPaths` where it is not.
+a monorepo, as the ev-accounts services do, `ignoredPaths` where it is not, and
+**both together** where that subdirectory also holds files the service never
+runs — see "Migrations and scripts do not trigger a build" above.
 
 ## Layout
 
