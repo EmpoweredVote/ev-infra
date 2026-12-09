@@ -104,12 +104,16 @@ The tempting wider filter — "skip anything outside `backend/src`" — would co
 `ev-jobs-legiscan`. Before widening a filter, check what the service reads at
 run time, not just what it compiles.
 
-### Six crons deploy deliberately, not on every commit
+### Seven crons deploy deliberately, not on every commit
 
 `ev-jobs-ocpf`, `ev-jobs-la-county-netfile`, `ev-jobs-reach-report`,
 `ev-jobs-pac-career-weekly`, `ev-jobs-legiscan` and `ev-jobs-trivia-pipeline` carry
 `autoDeployTrigger: 'off'`. Each runs weekly or monthly, and each was being
 rebuilt more than 300 times per single run.
+
+`ev-jobs-trivia-election-detection` carries it too, for a different reason — it runs
+*daily*, but it is dormant. See "`ev-jobs-trivia-election-detection` is a generator,
+and it is dormant" below.
 
 **The trade is explicit: they now run whatever code they were last deployed
 with.** A fix to one of these jobs does not reach production until someone
@@ -125,7 +129,7 @@ If a job of this group is changed and nobody deploys it, it runs stale on its
 next schedule and `ev-jobs-job-health` will not catch it: that alarm checks
 whether a job ran, not which commit it ran. Deploying is the only guard.
 
-The remaining seven crons run hourly or daily and keep `autoDeployTrigger:
+The remaining six crons run hourly or daily and keep `autoDeployTrigger:
 commit`, because the window in which they would run stale is the same window
 in which nobody would notice.
 
@@ -166,8 +170,34 @@ Resuming deploys the latest commit, which also clears the staleness that
 `autoDeployTrigger: 'off'` leaves behind. The 3,291 active questions do not
 expire, so nothing is lost by leaving it off.
 
-`ev-jobs-trivia-election-detection` (`0 11 * * *`) is **still running** — it is a
-detector, not a generator, and its per-run cost has never been measured.
+### `ev-jobs-trivia-election-detection` is a generator, and it is dormant
+
+This job (`0 11 * * *`) is **still running** and should stay that way. An earlier
+note in this file called it "a detector, not a generator". **That was wrong**, and it
+is why the cron was waved through in #33 without anyone checking its cost:
+`backend/src/trivia/cron/electionDetection.ts` calls `generateElectionQuestions`,
+which calls Anthropic.
+
+It generates only for races with `questions_generated = false` *and* an election date
+inside the next 60 days. `trivia.election_races` holds exactly one row — Mayor,
+Bloomington IN, election 2026-11-03, already generated — so every run is one indexed
+`SELECT` returning nothing, and has been since early November. **Zero model calls per
+day, today.** Suspending it would save nothing.
+
+Rows appear **only when a human adds one** through the admin UI
+(`backend/src/trivia/routes/admin.ts:1814`). Nothing populates that table automatically, so
+this is a human-triggered generator with a delay, dormant between elections.
+
+**Do not suspend it.** There is no model spend to save, and a suspension is invisible
+in git (see the `ev-jobs-trivia-pipeline` section above) — the worst property for a
+job that must work months from now. Somebody would add a race, wait, and get silence.
+
+**It gets `autoDeployTrigger: 'off'` instead.** Its real cost was builds: ~1.2
+build-minutes on every commit to `backend/**`, roughly $4–6/month after the
+migrations-and-scripts filter. That is blueprint-native, visible in git, and it meets
+#33's own test — a human is in the loop when their code changes. Stale code on a day
+with no pending race does nothing, and the only day it matters is a day a human is
+already acting. **Deploy it when you add a race.**
 
 ### Static sites: filter by exception, not by inclusion
 

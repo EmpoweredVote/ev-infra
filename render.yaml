@@ -1406,7 +1406,22 @@ services:
     schedule: 0 11 * * *
     repo: https://github.com/EmpoweredVote/ev-accounts
     branch: master
-    autoDeployTrigger: commit
+    # Daily, but DORMANT, and it is a GENERATOR, not a detector: each run calls
+    # generateElectionQuestions (Anthropic) for every race in trivia.election_races
+    # with questions_generated = false and an election date inside the next 60 days.
+    # That table holds one row — Mayor, Bloomington IN, 2026-11-03, already generated —
+    # so a run is one indexed SELECT returning nothing. Rows appear ONLY when a human
+    # adds one in the admin UI (routes/admin.ts:1814); nothing populates it automatically.
+    #
+    # Auto-deploy OFF so a commit to backend/** does not rebuild it. It was one of the
+    # seven crons left on `commit` by #33, costing ~1.2 build-minutes per backend
+    # commit for code that does nothing. Suspension would be the wrong tool here: it
+    # saves no model spend (there is nothing to generate) and is invisible in git, so
+    # the one day this job matters — months from now, when somebody adds a race — it
+    # would fail silently. Stale code on a dormant day costs nothing, and the day it
+    # stops being dormant is a day a human is already acting. Deploy it when you add a
+    # race; see README, "Seven crons deploy deliberately, not on every commit".
+    autoDeployTrigger: 'off'
     buildFilter:
       paths:
         - backend/**
