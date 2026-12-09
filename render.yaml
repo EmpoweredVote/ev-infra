@@ -1103,7 +1103,11 @@ services:
     schedule: 0 3 1 * *
     repo: https://github.com/EmpoweredVote/ev-accounts
     branch: master
-    autoDeployTrigger: commit
+    # Runs monthly (1st, 03:00 UTC). Deploy it deliberately before the 1st.
+    # Auto-deploy OFF so a commit to backend/** does not rebuild it: between 1 and 9
+    # December 2026 this job was rebuilt over 300 times and ran once. See README,
+    # "One commit to ev-accounts is fourteen builds", for how to deploy it.
+    autoDeployTrigger: 'off'
     buildFilter:
       paths:
         - backend/**
@@ -1129,7 +1133,18 @@ services:
     schedule: 0 14 * * 0
     repo: https://github.com/EmpoweredVote/ev-accounts
     branch: master
-    autoDeployTrigger: commit
+    # Runs weekly (Sun 14:00 UTC). Deploy it deliberately before Sunday.
+    # Auto-deploy OFF so a commit to backend/** does not rebuild it: between 1 and 9
+    # December 2026 this job was rebuilt over 300 times and ran once. See README,
+    # "One commit to ev-accounts is fourteen builds", for how to deploy it.
+    autoDeployTrigger: 'off'
+    # Carried no buildFilter until 2026-12-09, so it rebuilt on admin/ and app/ commits
+    # too - 372 builds against 336 for its filtered neighbours, 1 to 9 December 2026.
+    # Redundant while auto-deploy is off; kept so restoring auto-deploy cannot restore
+    # the bug with it.
+    buildFilter:
+      paths:
+        - backend/**
     buildCommand: cd backend && npm install --include=dev && npx tsc
     startCommand: cd backend && node dist/jobs/run.js member-ids; m=$?; node dist/jobs/run.js legiscan; a=$?; node dist/jobs/run.js federal-bills; b=$?; node dist/jobs/run.js federal-votes; c=$?; node dist/jobs/run.js local-record; l=$?; node dist/jobs/run.js record-topics; t=$?; [ "$m$a$b$c$l$t" = 000000 ]
     envVars:
@@ -1173,7 +1188,11 @@ services:
     schedule: 0 15 * * 3
     repo: https://github.com/EmpoweredVote/ev-accounts
     branch: master
-    autoDeployTrigger: commit
+    # Runs weekly (Wed 15:00 UTC). Deploy it deliberately before Wednesday.
+    # Auto-deploy OFF so a commit to backend/** does not rebuild it: between 1 and 9
+    # December 2026 this job was rebuilt over 300 times and ran once. See README,
+    # "One commit to ev-accounts is fourteen builds", for how to deploy it.
+    autoDeployTrigger: 'off'
     buildFilter:
       paths:
         - backend/**
@@ -1246,7 +1265,11 @@ services:
     schedule: 0 14 1 * *
     repo: https://github.com/EmpoweredVote/ev-accounts
     branch: master
-    autoDeployTrigger: commit
+    # Runs monthly (1st, 14:00 UTC). Deploy it deliberately before the 1st.
+    # Auto-deploy OFF so a commit to backend/** does not rebuild it: between 1 and 9
+    # December 2026 this job was rebuilt over 300 times and ran once. See README,
+    # "One commit to ev-accounts is fourteen builds", for how to deploy it.
+    autoDeployTrigger: 'off'
     buildFilter:
       paths:
         - backend/**
@@ -1265,7 +1288,11 @@ services:
     schedule: 0 4 1 * *
     repo: https://github.com/EmpoweredVote/ev-accounts
     branch: master
-    autoDeployTrigger: commit
+    # Runs monthly (1st, 04:00 UTC). Deploy it deliberately before the 1st.
+    # Auto-deploy OFF so a commit to backend/** does not rebuild it: between 1 and 9
+    # December 2026 this job was rebuilt over 300 times and ran once. See README,
+    # "One commit to ev-accounts is fourteen builds", for how to deploy it.
+    autoDeployTrigger: 'off'
     buildFilter:
       paths:
         - backend/**
