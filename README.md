@@ -129,6 +129,46 @@ The remaining seven crons run hourly or daily and keep `autoDeployTrigger:
 commit`, because the window in which they would run stale is the same window
 in which nobody would notice.
 
+### `ev-jobs-trivia-pipeline` is SUSPENDED, and the blueprint cannot say so
+
+Suspended on 2026-12-09. **Render has no suspend/pause field for a service in
+`render.yaml`**, so this state lives only in Render and in comments. A blueprint
+sync will not restore it and cannot revert it — there is nothing for it to
+conflict with — but it also means `git` is not the source of truth here. If you
+resume the job, delete the comment on it and this section.
+
+**Why it was paused — measured, not assumed:**
+
+| | |
+|---|---|
+| distinct signed-in humans who have ever played | **5** |
+| questions answered, all time | **458** |
+| questions generated, all time / last 30 days | 10,803 / 888 |
+| active pool | 3,291 |
+
+The pool is roughly **24× larger than everything ever consumed**, and grows faster
+than it is played. More questions cannot be what limits adoption, so the spend —
+every run calls Anthropic and OpenAI — buys nothing until there is an audience.
+
+Guest play is **not recorded anywhere**: `trivia.player_stats` and
+`trivia.bobit_progress` are both keyed on `user_id`. So "maybe guests play and we
+cannot see it" is a gap in the product, not in the measurement, and no analytics
+work closes it.
+
+**To resume:**
+
+```bash
+curl -X POST -H "Authorization: Bearer $RENDER_API_KEY" \
+  https://api.render.com/v1/services/crn-dain8nuk1f9s738t6gs0/resume
+```
+
+Resuming deploys the latest commit, which also clears the staleness that
+`autoDeployTrigger: 'off'` leaves behind. The 3,291 active questions do not
+expire, so nothing is lost by leaving it off.
+
+`ev-jobs-trivia-election-detection` (`0 11 * * *`) is **still running** — it is a
+detector, not a generator, and its per-run cost has never been measured.
+
 ### Static sites: filter by exception, not by inclusion
 
 `compass-frontend` uses `buildFilter.ignoredPaths` rather than `paths`. For a

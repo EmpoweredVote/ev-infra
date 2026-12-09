@@ -1429,6 +1429,22 @@ services:
     name: ev-jobs-trivia-pipeline
     plan: starter
     region: oregon
+    # 🔴 SUSPENDED 2026-12-09 — this job does not run at all. The schedule below is
+    # dormant until somebody resumes it. Suspension is NOT a blueprint field (Render
+    # does not support it in render.yaml), so a sync cannot restore it and this comment
+    # is the only record: keep it in step with reality.
+    #
+    # WHY: demand was measured, not assumed. FIVE distinct signed-in humans have ever
+    # played Civic Trivia; 458 questions answered in the feature’s whole life against
+    # 10,803 generated, 888 of them in the last 30 days. The pool is ~24x larger than
+    # all consumption ever, so more questions cannot be what limits adoption. Guest
+    # play is not recorded anywhere — trivia.player_stats and trivia.bobit_progress are
+    # both keyed on user_id — so this is a product gap, not a measurement gap.
+    #
+    # TO RESUME: POST /v1/services/crn-dain8nuk1f9s738t6gs0/resume, or the dashboard.
+    # Resuming triggers a deploy of the latest commit, which also clears the staleness
+    # that autoDeployTrigger: off would otherwise leave behind.
+    #
     # WEEKLY since 2026-12-09, was daily (0 7 * * *). Each run calls Anthropic and OpenAI
     # to generate questions, so the cost is per RUN, not per build. Measured 2026-12-09:
     # 852 questions made in 30 days into a pool of 3,306 active, the draft throttle never
