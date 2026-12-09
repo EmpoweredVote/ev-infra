@@ -28,13 +28,51 @@ public: it holds no secret values.
 - **Renaming a service:** Render matches services by name. Rename in the
   dashboard and here in the same change, or the sync creates a new service.
 
+## One commit to ev-accounts is fourteen builds
+
+**Sixteen services in this file point at the `ev-accounts` repo. Fourteen of them
+build on every commit that touches `backend/**`** — `ev-accounts-api` plus the
+thirteen `ev-jobs-*` crons. Render has no notion of a shared build, so the same
+commit is compiled fourteen separate times.
+
+Measured over the deploy history from 2026-12-05 onward:
+
+| services that built one commit | commits |
+|---|---|
+| 15 | 3 |
+| **14** | **268** |
+| 13 | 1 |
+
+**This matters most for the crons, because a cron does not need a build per
+commit — it needs one before its next run.** `ev-jobs-ocpf` is scheduled
+`0 4 1 * *`: it runs once a month. Between 1 and 9 December 2026 it was rebuilt
+336 times and ran once. Five of the thirteen crons ran exactly once in that
+window and were each rebuilt more than 300 times.
+
+Before adding a cron, or widening a build filter, know that the cost is
+multiplied by every other service watching the same paths.
+
+⚠️ **`ev-jobs-legiscan` carries no `buildFilter` at all**, so it also rebuilds on
+`admin/` and `app/` commits that cannot affect it — 372 builds against 336 for
+its filtered neighbours over the same window. It is the one cron still missing
+the filter the other twelve carry.
+
+### Static sites: filter by exception, not by inclusion
+
+`compass-frontend` uses `buildFilter.ignoredPaths` rather than `paths`. For a
+service whose app is the **repo root**, an inclusion list has to name every
+root-level config, and the day someone adds one it silently stops reaching
+production. A path left off `ignoredPaths` still deploys, so the worst case is
+a build you meant to skip. Use `paths` where the service is one subdirectory of
+a monorepo, as the ev-accounts services do, and `ignoredPaths` where it is not.
+
 ## Layout
 
 - `projects` → `Empowered Vote` → `Production`: the 20 services that sit in
   that Render project today.
-- Top-level `services`: the 10 `ev-jobs-*` cron jobs. They belong to no
+- Top-level `services`: the 13 `ev-jobs-*` cron jobs. They belong to no
   project on Render, and this file keeps it that way.
-- `envVarGroups`: `ev-jobs-shared` (linked to all 10 crons) and
+- `envVarGroups`: `ev-jobs-shared` (linked to all 13 crons) and
   `EV-NoServices` (linked to nothing).
 - Each service names its own `repo:` and `branch:`, so one file covers all
   ten app repos.
