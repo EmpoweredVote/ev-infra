@@ -221,6 +221,38 @@ runs — see "Migrations and scripts do not trigger a build" above.
 - Each service names its own `repo:` and `branch:`, so one file covers all
   ten app repos.
 
+## Checking that the build filter actually suppresses builds
+
+`check-live.py` proves a setting is **live**. It cannot prove the setting **works**.
+For the `ignoredPaths` filter those are different claims, and the second one is the
+one that saves money:
+
+```bash
+uv run scripts/check-build-suppression.py C:/EV-Accounts 035aca3
+```
+
+It classifies every commit in the range and reports whether the migrations-only ones
+produced any auto-deploy. Exit 0 = all suppressed, 1 = at least one built, 2 =
+inconclusive (no migrations-only commit in range — which is **not** a pass).
+
+**Validate it before you trust a pass.** A broken query also returns zero and looks
+like success, so run it over a range that *ends before* the filter was merged. It must
+report every migrations-only commit as built:
+
+```bash
+uv run scripts/check-build-suppression.py C:/EV-Accounts 6f01b0e d0c4e1c
+# => 11 tested | 0 zero-build | 11 built anyway
+```
+
+🔴 **Only `trigger == "new_commit"` counts as a build.** A hand deploy (`trigger ==
+"api"`) attaches to whatever commit was current when it ran. Counting those blames an
+unrelated commit for a deploy a human asked for — and now that seven crons deploy
+deliberately, hand deploys are routine. An earlier version of this check lacked the
+split and reported a false failure on 2026-12-09, charging a `backend/scripts/`-only
+commit with a build that was a manual deploy of `ev-jobs-trivia-election-detection`.
+The general form of that mistake: **a checker that counts effects and infers cause
+from timing will blame the tool for your own actions.**
+
 ## Checking the file against live Render
 
 ```bash
