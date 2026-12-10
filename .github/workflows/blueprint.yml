@@ -18,6 +18,12 @@ permissions:
 
 jobs:
   filters:
+    # !! THIS NAME IS A REQUIRED STATUS CHECK ON main. !!
+    # GitHub matches required checks by the JOB's name, not the workflow's, and it
+    # matches the string exactly. Rename it and the required check stops reporting --
+    # which does not fail loudly, it blocks every merge to main forever, including the
+    # one that would put the name back. If you must rename it, change the rule in
+    # Settings > Rules > "main: the blueprint build filter must pass" FIRST.
     name: the build filter is still there
     runs-on: ubuntu-latest
     steps:
