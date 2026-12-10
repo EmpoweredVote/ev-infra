@@ -298,6 +298,13 @@ they are already scoped. `ev-accounts` (the admin static site, `rootDir: admin`)
 one in the file today, and it is exempt for that reason — verified against its deploy
 history, not assumed.
 
+`rootDir` is therefore a **second build filter that `render.yaml` never declares as
+one**, which is why the check matches it as a path rather than as a string: `./backend`,
+`backend/`, `Backend` and `.` are all inside backend and all still require the filter,
+while `backendless/` is a different directory and does not. Render's own blueprint docs
+write root directories as `./frontend`, so a service copied from their examples would
+otherwise have slipped straight out of the rule.
+
 **No API key, no network, no secrets.** That is the point: it runs on your machine while
 you are editing the blueprint, and it cannot rot the way a check with a credential does.
 Three scripts here answer three different questions, and it is worth keeping them apart:
@@ -308,7 +315,7 @@ Three scripts here answer three different questions, and it is worth keeping the
 | `check-live.py` | did what the file says actually reach Render? |
 | `check-build-suppression.py` | are builds really being suppressed? (needs the API) |
 
-Twelve controls — known-good and known-bad blueprints — run before the real file, and
+Nineteen controls — known-good and known-bad blueprints — run before the real file, and
 the script exits 2 if any of them gets the wrong verdict. So a green result is not just
 "no violations found"; it is also "the rule can still fail". A checker that has quietly
 stopped being able to fail is the one outcome worse than no checker.

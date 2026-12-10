@@ -30,6 +30,7 @@ import sys
 import yaml
 
 REQUIRED = {"backend/migrations/**", "backend/scripts/**"}
+CATCH_ALL = {"**", "**/*", "*", "*/**", "./**"}
 WATCHED = ["backend/**"]
 REPO = "ev-accounts"
 
@@ -67,6 +68,20 @@ CONTROLS = [
     ("no_repo", {"services": [_svc("orphan", repo=None)]}, False),
     ("root_dir", {"services": [_svc("admin-site", rootDir="admin")]}, False),
     ("root_backend", {"services": [_svc("api", rootDir="backend")]}, True),
+    # Spellings of the SAME directory. Render's own blueprint docs write "./frontend",
+    # so a service copied from their examples must not fall out of the rule.
+    ("root_dot_slash", {"services": [_svc("api2", rootDir="./backend")]}, True),
+    ("root_trailing", {"services": [_svc("api3", rootDir="backend/")]}, True),
+    ("root_capitalised", {"services": [_svc("api4", rootDir="Backend")]}, True),
+    ("root_whole_repo", {"services": [_svc("everything", rootDir=".")]}, True),
+    # ...and a directory that merely starts with the same letters is NOT backend.
+    ("root_lookalike", {"services": [_svc("tooling", rootDir="backendless")]}, False),
+    # The exemption applies ONLY to a service with no paths. Hoisting it higher - the
+    # obvious future "simplification" - makes this control fail and nothing else.
+    ("root_dir_watches_backend",
+     {"services": [_svc("admin-but-watches", rootDir="admin", paths=WATCHED)]}, True),
+    # A catch-all watches backend too, without containing the word.
+    ("catch_all", {"services": [_svc("greedy", paths=["**"])]}, True),
 ]
 
 
@@ -85,6 +100,30 @@ def services(spec):
     return out
 
 
+def read(s):
+    """The two fields the rule turns on, normalised once so there is one spelling.
+
+    `rootDir` is matched as a PATH, not a string: Render's own blueprint docs write
+    "./frontend", and `.` means the whole repo. Getting this wrong is silent - the
+    service simply stops being checked.
+    """
+    paths = ((s.get("buildFilter") or {}).get("paths")) or []
+    root = (s.get("rootDir") or "").strip().replace(chr(92), "/").lower()
+    root = root.lstrip("./").rstrip("/")
+    return paths, root
+
+
+def watches_backend(paths):
+    """A catch-all watches backend without ever saying the word."""
+    return any("backend" in p or p.strip() in CATCH_ALL for p in paths)
+
+
+def scoped_elsewhere(root):
+    """Render only builds a service with a rootDir when THAT directory changes, so such
+    a service needs no paths filter - unless the directory it is scoped to is backend."""
+    return bool(root) and not (root == "backend" or root.startswith("backend/"))
+
+
 def violations(spec):
     """One readable line per thing wrong with the blueprint. Empty list = clean."""
     found = []
@@ -93,18 +132,15 @@ def violations(spec):
             continue
         name = s.get("name", "<unnamed>")
         bf = s.get("buildFilter") or {}
-        paths = bf.get("paths") or []
-        root = (s.get("rootDir") or "").strip("/")
+        paths, root = read(s)
         if not paths:
-            if root and not root.startswith("backend"):
-                # Render only builds a service with a rootDir when that directory
-                # changes, so this one is already scoped and needs no paths filter.
+            if scoped_elsewhere(root):
                 continue
             found.append(f"{name}: no buildFilter.paths and no rootDir to stand in for"
                          f" one - it rebuilds on EVERY commit to {REPO}, which is worse"
                          " than a wrong filter")
             continue
-        if not any("backend" in p for p in paths):
+        if not watches_backend(paths):
             continue
         if paths != WATCHED:
             found.append(f"{name}: paths {paths} is not {WATCHED} - a non-standard"
@@ -134,11 +170,10 @@ def describe(s):
     """How this one service reads to the rule - the SAME rule, never a second copy."""
     if REPO not in (s.get("repo") or ""):
         return "--", "other repo"
-    paths = (s.get("buildFilter") or {}).get("paths") or []
-    root = (s.get("rootDir") or "").strip("/")
+    paths, root = read(s)
     if violations({"services": [s]}):
         return "FAIL", f"paths {paths or 'absent'}"
-    if any("backend" in path for path in paths):
+    if watches_backend(paths):
         return "OK", "backend/** with both ignoredPaths"
     if not paths:
         return "--", f"rootDir {root}/ - Render only builds it when that changes"
