@@ -228,12 +228,25 @@ For the `ignoredPaths` filter those are different claims, and the second one is 
 one that saves money:
 
 ```bash
-uv run scripts/check-build-suppression.py C:/EV-Accounts 035aca3
+uv run scripts/check-build-suppression.py C:/EV-Accounts d944f224c
 ```
 
 It classifies every commit in the range and reports whether the migrations-only ones
 produced any auto-deploy. Exit 0 = all suppressed, 1 = at least one built, 2 =
-inconclusive (no migrations-only commit in range — which is **not** a pass).
+inconclusive — either no migrations-only commit in range, or a range that starts
+outside the evidence window. Neither is **a pass**.
+
+**The baseline is an `ev-accounts` commit, and it has to keep moving.** The deploys API
+returns 100 records per service; once a commit is older than a service's oldest visible
+deploy, its builds have aged out and it scores zero whether or not it built. The script
+measures that floor, prints the margin, and refuses to return 0 for a range starting
+before it — so a stale baseline now fails loudly instead of passing quietly. When it
+does, move to a recent code commit that still leaves two or three migrations-only
+commits after it.
+
+Current baseline **`d944f224c`** (2026-12-09T23:23Z), moved forward from `d0c4e1c` on
+2026-12-10: in one run, 3 migrations-only commits at 0 builds and 2 code commits at 7
+builds each — so the command carries its own control.
 
 **Validate it before you trust a pass.** A broken query also returns zero and looks
 like success, so run it over a range that *ends before* the filter was merged. It must
@@ -241,8 +254,15 @@ report every migrations-only commit as built:
 
 ```bash
 uv run scripts/check-build-suppression.py C:/EV-Accounts 6f01b0e d0c4e1c
-# => 11 tested | 0 zero-build | 11 built anyway
+# => 11 tested | 0 zero-build | 11 built anyway    (measured 2026-12-09)
 ```
+
+That control window is **fixed** — never move it forward with the baseline, because its
+job is to keep failing. It is itself on the clock: on 2026-12-10 it still started only
++4.3h inside the evidence window, and once it ages out the script will say `WINDOW TOO
+SHALLOW` and exit 2 rather than report a tidy zero. In the meantime every ordinary run
+carries a live control of its own — the code commits in range must show builds, and if
+the query ever broke they would read zero too.
 
 🔴 **Only `trigger == "new_commit"` counts as a build.** A hand deploy (`trigger ==
 "api"`) attaches to whatever commit was current when it ran. Counting those blames an
