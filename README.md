@@ -273,6 +273,58 @@ commit with a build that was a manual deploy of `ev-jobs-trivia-election-detecti
 The general form of that mistake: **a checker that counts effects and infers cause
 from timing will blame the tool for your own actions.**
 
+## The build filter cannot be quietly removed
+
+#35 took one commit to `backend/**` from 14 builds down to 7 by giving every service
+that watches it `ignoredPaths: [backend/migrations/**, backend/scripts/**]`. Nothing
+stopped that being deleted again, and nothing would have told you: the regression does
+not fail, it just shows up as a slow rise in next month's bill.
+
+```bash
+uv run scripts/check-blueprint-filters.py render.yaml
+```
+
+It catches three things in review: `ignoredPaths` deleted from a backend service, a new
+ev-accounts backend service added without it, and a path spelled to sidestep the rule
+(`backend/src/**` instead of `backend/**`). The rule, in one sentence: for every
+ev-accounts service — in the `projects:` tree **and** the top-level `services:` list —
+if any `buildFilter.paths` entry mentions `backend`, then `paths` must be exactly
+`["backend/**"]` and `ignoredPaths` must contain both required entries.
+
+A service with **no** `paths` filter fails too. That is strictly worse than a sidestep,
+because it rebuilds on every commit to the whole repo. The exception is a service with a
+`rootDir` outside `backend/`: Render only builds those when that directory changes, so
+they are already scoped. `ev-accounts` (the admin static site, `rootDir: admin`) is the
+one in the file today, and it is exempt for that reason — verified against its deploy
+history, not assumed.
+
+`rootDir` is therefore a **second build filter that `render.yaml` never declares as
+one**, which is why the check matches it as a path rather than as a string: `./backend`,
+`backend/`, `Backend` and `.` are all inside backend and all still require the filter,
+while `backendless/` is a different directory and does not. Render's own blueprint docs
+write root directories as `./frontend`, so a service copied from their examples would
+otherwise have slipped straight out of the rule.
+
+**No API key, no network, no secrets.** That is the point: it runs on your machine while
+you are editing the blueprint, and it cannot rot the way a check with a credential does.
+Three scripts here answer three different questions, and it is worth keeping them apart:
+
+| | question |
+|---|---|
+| `check-blueprint-filters.py` | is the file itself still correct? |
+| `check-live.py` | did what the file says actually reach Render? |
+| `check-build-suppression.py` | are builds really being suppressed? (needs the API) |
+
+Nineteen controls — known-good and known-bad blueprints — run before the real file, and
+the script exits 2 if any of them gets the wrong verdict. So a green result is not just
+"no violations found"; it is also "the rule can still fail". A checker that has quietly
+stopped being able to fail is the one outcome worse than no checker.
+
+**It does not guard `autoDeployTrigger`.** Those are deliberate per-service choices that
+legitimately change — #37 turned one off on purpose — and a guard on them would cry wolf
+at correct work. It also does not block merges: `.github/workflows/blueprint.yml` runs it
+on every PR and on pushes to `main`, and reports.
+
 ## Checking the file against live Render
 
 ```bash

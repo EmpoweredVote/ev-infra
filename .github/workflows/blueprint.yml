@@ -1,0 +1,33 @@
+name: blueprint
+
+# ev-infra is PUBLIC, so Actions minutes here are free. (ev-accounts' ci.yml opens with a
+# billing header because that repo was private when it was written; this one has no such
+# arithmetic to do.) The job is one checkout and a few seconds of YAML parsing.
+#
+# No `paths:` filter, on purpose. A check that only runs when render.yaml changes cannot
+# become a required status check: a PR that leaves render.yaml alone would never report,
+# and a required check that never reports blocks the merge forever.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  filters:
+    name: the build filter is still there
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      # The script's exit code IS the verdict: nothing here suppresses it, and no pipe
+      # hides it behind another command's status. Exit 2 means the checker's own
+      # controls failed, and a broken checker must fail the job as loudly as a real
+      # violation - a green tick from a checker that cannot fail is the worst outcome.
+      - name: render.yaml still ignores migrations and scripts
+        run: uv run scripts/check-blueprint-filters.py render.yaml
