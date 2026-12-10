@@ -582,6 +582,9 @@ projects:
               # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
               # backend/** in December 2026 touched ONLY these two.
               # backend/data/** is NOT here: it is read at run time from the built image.
+              ignoredPaths:
+                - backend/migrations/**
+                - backend/scripts/**
             buildCommand: npm install --include=dev && npm run build
             startCommand: node --dns-result-order=verbatim dist/index.js
             healthCheckPath: /api/health
