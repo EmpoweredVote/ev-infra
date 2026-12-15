@@ -294,6 +294,8 @@ projects:
                 sync: false
               - key: SEGMENT_EXPIRY
                 sync: false
+              - key: STALE_SCHEDULED_SWEEP
+                sync: false
               - key: SUPABASE_SERVICE_ROLE_KEY
                 sync: false
               - key: WORKOS_CLIENT_ID
