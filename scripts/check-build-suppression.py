@@ -5,7 +5,7 @@
 
 `render.yaml` gives the 14 services that watch `backend/**` an
 `ignoredPaths: [backend/migrations/**, backend/scripts/**,
-backend/data/source-store/**]` filter. check-live.py
+backend/data/source-store/**, ...]` filter (full list: render.yaml). check-live.py
 proves that setting is LIVE. This proves it WORKS: it classifies every commit in a
 range and checks whether the migrations-only ones produced any auto-deploy.
 
@@ -46,9 +46,14 @@ anyway: the code commits in range must show builds.
 import calendar, json, os, re, subprocess, sys, time, urllib.request
 
 # "migrations-only" below means: every backend/ file in the commit is under one of these.
-# source-store joined on 2026-12-30, so use a baseline LATER than that merge: before it,
-# source-store commits did build, and would be reported as failures.
-IGNORED_PREFIXES = ("backend/migrations/", "backend/scripts/", "backend/data/source-store/")
+# The backend/data/ entries joined on 2026-12-30 (source-store first, the rest later that
+# day), so use a baseline LATER than both merges: before them, such commits did build, and
+# would be reported as failures.
+IGNORED_PREFIXES = ("backend/migrations/", "backend/scripts/", "backend/data/source-store/",
+                    "backend/data/county-banners/", "backend/data/in-county-deep-dive/", "backend/data/in-municipal-deep-dive/",
+                    "backend/data/legislative-service/", "backend/data/legislatures/", "backend/data/office-since/", "backend/data/transition-tracker/")
+# `backend/data/*.json` is ignored too, but only at the top level of backend/data/.
+IGNORED_TOP_JSON = re.compile(r"backend/data/[^/]+\.json")
 WATCHED_PATHS = ["backend/**"]
 
 if len(sys.argv) < 3:
@@ -84,7 +89,7 @@ def classify(sha):
     files = [f for f in git("show", "--name-only", "--format=", sha, "--", "backend/").split("\n") if f]
     if not files:
         return "no-backend", files
-    outside = [f for f in files if not f.startswith(IGNORED_PREFIXES)]
+    outside = [f for f in files if not (f.startswith(IGNORED_PREFIXES) or IGNORED_TOP_JSON.fullmatch(f))]
     return ("builds" if outside else "migrations-only"), files
 
 
