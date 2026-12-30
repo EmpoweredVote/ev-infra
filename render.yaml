@@ -583,10 +583,13 @@ projects:
               # preDeployCommand anywhere in this file) and backend/scripts/ is outside
               # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
               # backend/** in December 2026 touched ONLY these two.
-              # backend/data/** is NOT here: it is read at run time from the built image.
+              # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+              # backend/data/source-store/ is the one exception: research records that only
+              # backend/scripts/ reads. Nothing in backend/src may read it - see README.
               ignoredPaths:
                 - backend/migrations/**
                 - backend/scripts/**
+                - backend/data/source-store/**
             buildCommand: npm install --include=dev && npm run build
             startCommand: node --dns-result-order=verbatim dist/index.js
             healthCheckPath: /api/health
@@ -1057,10 +1060,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js cal-access; a=$?; node --dns-result-order=verbatim dist/jobs/run.js indiana; b=$?; [ $a -eq 0 ] && [ $b -eq 0 ]
     envVars:
@@ -1083,10 +1089,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js fec-auto-match; a=$?; node --dns-result-order=verbatim dist/jobs/run.js fec-finance-summary; c=$?; node --dns-result-order=verbatim
       dist/jobs/run.js fec-burst; b=$?; [ $a -eq 0 ] && [ $c -eq 0 ] && [ $b -eq 0 ]
@@ -1121,10 +1130,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js geo-overlap-warm
     envVars:
@@ -1149,10 +1161,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js la-county-netfile
     envVars:
@@ -1191,10 +1206,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npx tsc
     startCommand: cd backend && node dist/jobs/run.js member-ids; m=$?; node dist/jobs/run.js legiscan; a=$?; node dist/jobs/run.js federal-bills; b=$?; node dist/jobs/run.js federal-votes; c=$?; node dist/jobs/run.js local-record; l=$?; node dist/jobs/run.js record-topics; t=$?; [ "$m$a$b$c$l$t" = 000000 ]
     envVars:
@@ -1227,10 +1245,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js pac-career-nightly
     envVars:
@@ -1258,10 +1279,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js pac-career-weekly
     envVars:
@@ -1289,10 +1313,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js leadership-drift
     envVars:
@@ -1325,10 +1352,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js job-health
     envVars:
@@ -1359,10 +1389,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js reach-report
     envVars:
@@ -1390,10 +1423,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js ocpf
     envVars:
@@ -1431,10 +1467,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js trivia-election-detection
     envVars:
@@ -1482,10 +1521,13 @@ services:
       # preDeployCommand anywhere in this file) and backend/scripts/ is outside
       # tsconfig rootDir, so it never reaches dist. 128 of the 361 commits to
       # backend/** in December 2026 touched ONLY these two.
-      # backend/data/** is NOT here: it is read at run time from the built image.
+      # backend/data/** as a whole is NOT here: it is read at run time from the built image.
+      # backend/data/source-store/ is the one exception: research records that only
+      # backend/scripts/ reads. Nothing in backend/src may read it - see README.
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
     buildCommand: cd backend && npm install --include=dev && npm run build
     startCommand: cd backend && node --dns-result-order=verbatim dist/jobs/run.js trivia-pipeline
     envVars:
