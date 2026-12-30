@@ -4,7 +4,8 @@
 """Did migrations-only commits to ev-accounts actually avoid triggering builds?
 
 `render.yaml` gives the 14 services that watch `backend/**` an
-`ignoredPaths: [backend/migrations/**, backend/scripts/**]` filter. check-live.py
+`ignoredPaths: [backend/migrations/**, backend/scripts/**,
+backend/data/source-store/**]` filter. check-live.py
 proves that setting is LIVE. This proves it WORKS: it classifies every commit in a
 range and checks whether the migrations-only ones produced any auto-deploy.
 
@@ -44,7 +45,10 @@ anyway: the code commits in range must show builds.
 """
 import calendar, json, os, re, subprocess, sys, time, urllib.request
 
-IGNORED_PREFIXES = ("backend/migrations/", "backend/scripts/")
+# "migrations-only" below means: every backend/ file in the commit is under one of these.
+# source-store joined on 2026-12-30, so use a baseline LATER than that merge: before it,
+# source-store commits did build, and would be reported as failures.
+IGNORED_PREFIXES = ("backend/migrations/", "backend/scripts/", "backend/data/source-store/")
 WATCHED_PATHS = ["backend/**"]
 
 if len(sys.argv) < 3:

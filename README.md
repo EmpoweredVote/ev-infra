@@ -57,7 +57,7 @@ against 336 for its filtered neighbours over the same window. It has one now,
 redundant while its auto-deploy is off but kept so restoring auto-deploy cannot
 restore the bug with it.
 
-### Migrations and scripts do not trigger a build
+### Migrations, scripts and the source store do not trigger a build
 
 The fourteen `backend/**` services also carry:
 
@@ -68,12 +68,13 @@ The fourteen `backend/**` services also carry:
       ignoredPaths:
         - backend/migrations/**
         - backend/scripts/**
+        - backend/data/source-store/**
 ```
 
 A build is triggered when at least one changed file matches `paths` and is **not**
 matched by `ignoredPaths` — ignoring a path takes precedence over including it.
 So a commit touching a migration *and* `backend/src` still builds; one touching
-only migrations does not. Neither directory holds code any of these services runs:
+only migrations does not. None of the three is needed by a running service:
 
 - **`backend/migrations/**`** is SQL applied out of band. There is no
   `preDeployCommand` anywhere in this file and no migration step in any
@@ -81,12 +82,16 @@ only migrations does not. Neither directory holds code any of these services run
 - **`backend/scripts/**`** is outside `backend/tsconfig.json`'s
   `rootDir: ./src`, so it is never compiled into `dist`. Every cron runs
   `dist/jobs/run.js <name>`; none invokes it.
+- **`backend/data/source-store/**`** (added 2026-12-30) is saved stance research:
+  JSON records that only `backend/scripts/` reads and writes. Nothing in
+  `backend/src` names it. From 23 to 30 December 2026, 278 of the 372 commits that
+  triggered a build changed only this folder.
 
-It is worth the two lines: **128 of the 361 commits touching `backend/**` in
+The first two were worth it on their own: **128 of the 361 commits touching `backend/**` in
 December 2026 — 35% — touched only these two directories**, and each one was
 rebuilding fourteen services.
 
-#### `backend/data/**` must never be added to that list
+#### The rest of `backend/data/**` must never be added to that list
 
 It looks like the same kind of directory and it is not. **It is read at run time
 from the built image**, so excluding it would leave a cron running against a
@@ -98,6 +103,11 @@ stale copy with nothing to show for it:
 | `src/lib/legiscan/diskHistory.ts` | `backend/data/bill-history/legiscan-corrections.tsv` |
 | `src/lib/localRecord/refresh.ts` | `backend/data/local-record/<city>/names.json` |
 | `src/lib/essentialsLegislativeService.ts` | `backend/data/local-record/cities.json` |
+
+`source-store/` is the one exception, because no service reads it. **If code in
+`backend/src` ever starts to read it, remove it from `ignoredPaths` first**, here
+and in `REQUIRED` in `scripts/check-blueprint-filters.py`. Otherwise the service
+keeps the copy from its last build until the next code commit, and nothing fails.
 
 The tempting wider filter — "skip anything outside `backend/src`" — would cover
 63% of December's commits instead of 35%, and would silently break
@@ -208,7 +218,7 @@ production. A path left off `ignoredPaths` still deploys, so the worst case is
 a build you meant to skip. Use `paths` where the service is one subdirectory of
 a monorepo, as the ev-accounts services do, `ignoredPaths` where it is not, and
 **both together** where that subdirectory also holds files the service never
-runs — see "Migrations and scripts do not trigger a build" above.
+runs — see "Migrations, scripts and the source store do not trigger a build" above.
 
 ## Layout
 

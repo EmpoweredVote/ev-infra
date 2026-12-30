@@ -6,7 +6,7 @@
 #35 put `ignoredPaths: [backend/migrations/**, backend/scripts/**]` on every service
 watching `backend/**`, taking one commit from 14 builds to 7. Nothing stopped that
 being deleted again, and the regression is invisible: it shows up as a slow rise in
-the bill, not as a failure.
+the bill, not as a failure. backend/data/source-store/** joined the list on 2026-12-30.
 
     uv run scripts/check-blueprint-filters.py render.yaml
 
@@ -29,7 +29,8 @@ import sys
 
 import yaml
 
-REQUIRED = {"backend/migrations/**", "backend/scripts/**"}
+REQUIRED = {"backend/migrations/**", "backend/scripts/**",
+            "backend/data/source-store/**"}
 CATCH_ALL = {"**", "**/*", "*", "*/**", "./**"}
 WATCHED = ["backend/**"]
 REPO = "ev-accounts"
@@ -46,25 +47,28 @@ def _svc(name, repo=f"https://github.com/EmpoweredVote/{REPO}", rootDir=None, **
     return s
 
 
-BOTH = ["backend/migrations/**", "backend/scripts/**"]
+ALL = ["backend/migrations/**", "backend/scripts/**", "backend/data/source-store/**"]
 
 # (name, blueprint spec, must_be_flagged). These ARE the tests: this repo has no
 # pytest and no tests/ directory, following check-headers.py.
 CONTROLS = [
-    ("good", {"services": [_svc("ok", paths=WATCHED, ignoredPaths=BOTH)]}, False),
+    ("good", {"services": [_svc("ok", paths=WATCHED, ignoredPaths=ALL)]}, False),
     ("deleted", {"services": [_svc("bare", paths=WATCHED)]}, True),
     ("partial", {"services": [_svc("half", paths=WATCHED,
                                    ignoredPaths=["backend/migrations/**"])]}, True),
+    # The filter as it stood before source-store joined it.
+    ("no_source_store", {"services": [_svc("older", paths=WATCHED,
+                                           ignoredPaths=ALL[:2])]}, True),
     ("sidestep", {"services": [_svc("sneaky", paths=["backend/src/**"],
-                                    ignoredPaths=BOTH)]}, True),
+                                    ignoredPaths=ALL)]}, True),
     ("no_filter", {"services": [_svc("unfiltered")]}, True),
-    ("ignored_only", {"services": [_svc("no-paths", ignoredPaths=BOTH)]}, True),
+    ("ignored_only", {"services": [_svc("no-paths", ignoredPaths=ALL)]}, True),
     ("nested", {"projects": [{"name": "p", "environments": [
         {"name": "prod", "services": [_svc("buried", paths=WATCHED)]}]}]}, True),
     ("unrelated", {"services": [_svc("app", paths=["app/**"])]}, False),
     ("other_repo", {"services": [_svc(
         "compass", repo="https://github.com/EmpoweredVote/CompassV2",
-        ignoredPaths=BOTH)]}, False),
+        ignoredPaths=ALL)]}, False),
     ("no_repo", {"services": [_svc("orphan", repo=None)]}, False),
     ("root_dir", {"services": [_svc("admin-site", rootDir="admin")]}, False),
     ("root_backend", {"services": [_svc("api", rootDir="backend")]}, True),
@@ -148,7 +152,7 @@ def violations(spec):
         missing = sorted(REQUIRED - set(bf.get("ignoredPaths") or []))
         if missing:
             found.append(f"{name}: watches {WATCHED} but ignoredPaths is missing"
-                         f" {', '.join(missing)} - every migration would rebuild it")
+                         f" {', '.join(missing)} - commits touching only that would rebuild it")
     return found
 
 
@@ -174,7 +178,7 @@ def describe(s):
     if violations({"services": [s]}):
         return "FAIL", f"paths {paths or 'absent'}"
     if watches_backend(paths):
-        return "OK", "backend/** with both ignoredPaths"
+        return "OK", "backend/** with every required ignoredPath"
     if not paths:
         return "--", f"rootDir {root}/ - Render only builds it when that changes"
     return "--", f"paths {paths} - not a backend watcher"
@@ -210,7 +214,7 @@ def main():
               " it should.")
         return 1
     print(f"{watched} {REPO} services watch {WATCHED[0]}, and every one of them ignores"
-          " migrations and scripts.")
+          " migrations, scripts and data/source-store.")
     return 0
 
 
