@@ -85,10 +85,6 @@ projects:
                 sync: false
               - key: FRONTEND_URL_ALT
                 sync: false
-              - key: JWT_REFRESH_SECRET
-                sync: false
-              - key: JWT_SECRET
-                sync: false
               - key: NODE_ENV
                 sync: false
               - key: NODE_OPTIONS
@@ -204,8 +200,6 @@ projects:
               - compass.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: NPM_TOKEN
-                sync: false
               - key: VITE_API_URL
                 sync: false
               - key: VITE_POSTHOG_KEY
@@ -241,8 +235,6 @@ projects:
               - badges.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: NPM_TOKEN
-                sync: false
               - key: VITE_API_URL
                 sync: false
           - type: web
@@ -381,8 +373,6 @@ projects:
               - quests.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: SUPABASE_JWT_SECRET
-                sync: false
               - key: VITE_ACCOUNTS_API_URL
                 sync: false
               - key: VITE_API_URL
@@ -431,10 +421,6 @@ projects:
               - essentials.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: GOOGLE_MAPS_API_KEY
-                sync: false
-              - key: NPM_TOKEN
-                sync: false
               - key: POSTHOG_API_KEY
                 sync: false
               - key: POSTHOG_PROJECT_ID
@@ -527,34 +513,6 @@ projects:
               - accounts.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: ADMIN_SERVICE_KEY
-                sync: false
-              - key: CORS_ORIGIN
-                sync: false
-              - key: DATABASE_URL
-                sync: false
-              - key: LINEAR_API_KEY
-                sync: false
-              - key: LINEAR_PROJECT_ID
-                sync: false
-              - key: LINEAR_TEAM_ID
-                sync: false
-              - key: QUEST_SERVICE_KEY
-                sync: false
-              - key: REDIS_URL
-                sync: false
-              - key: SUPABASE_ANON_KEY
-                sync: false
-              - key: SUPABASE_JWT_SECRET
-                sync: false
-              - key: SUPABASE_SERVICE_ROLE_KEY
-                sync: false
-              - key: SUPABASE_URL
-                sync: false
-              - key: TRIVIA_SERVICE_KEY
-                sync: false
-              - key: UPSTASH_REDIS_REST_TOKEN
-                sync: false
               - key: VITE_API_URL
                 sync: false
               - key: VITE_AUTHKIT_ONLY
@@ -564,8 +522,6 @@ projects:
               - key: VITE_SIGNUP_REDESIGN
                 sync: false
               - key: VITE_WORKOS_CLIENT_ID
-                sync: false
-              - key: VQ_SERVICE_KEY
                 sync: false
           - type: web
             runtime: node
@@ -663,10 +619,6 @@ projects:
               - key: IGA_API_KEY
                 sync: false
               - key: JOB_HEALTH_ALERT_TO
-                sync: false
-              - key: JWT_REFRESH_SECRET
-                sync: false
-              - key: JWT_SECRET
                 sync: false
               - key: LINEAR_API_KEY
                 sync: false
@@ -842,8 +794,6 @@ projects:
               - fallacyfinders.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: NPM_TOKEN
-                sync: false
               - key: VITE_API_URL
                 sync: false
           - type: web
@@ -959,10 +909,6 @@ projects:
               - ontherecord.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: DATABASE_URL
-                sync: false
-              - key: EV_ACCOUNTS_URL
-                sync: false
               - key: NEXT_PUBLIC_EV_ACCOUNTS_URL
                 sync: false
           - type: web
@@ -996,8 +942,6 @@ projects:
               - readrank.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: NPM_TOKEN
-                sync: false
               - key: VITE_API_URL
                 sync: false
               - key: VITE_GOOGLE_MAPS_API_KEY
@@ -1037,8 +981,6 @@ projects:
               - treasurytracker.empowered.vote
             renderSubdomainPolicy: enabled
             envVars:
-              - key: NPM_TOKEN
-                sync: false
               - key: VITE_API_URL
                 sync: false
               - key: VITE_POSTHOG_KEY
@@ -1578,10 +1520,6 @@ envVarGroups:
       - key: GOOGLE_CIVIC_API_KEY
         sync: false
       - key: GOOGLE_MAPS_API_KEY
-        sync: false
-      - key: JWT_REFRESH_SECRET
-        sync: false
-      - key: JWT_SECRET
         sync: false
       - key: LEGISCAN_API_KEY
         sync: false
