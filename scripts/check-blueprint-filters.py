@@ -6,7 +6,8 @@
 #35 put `ignoredPaths: [backend/migrations/**, backend/scripts/**]` on every service
 watching `backend/**`, taking one commit from 14 builds to 7. Nothing stopped that
 being deleted again, and the regression is invisible: it shows up as a slow rise in
-the bill, not as a failure. backend/data/source-store/** joined the list on 2026-12-30.
+the bill, not as a failure. backend/data/source-store/** and eight more
+backend/data entries that no service reads joined the list on 2026-12-30.
 
     uv run scripts/check-blueprint-filters.py render.yaml
 
@@ -29,8 +30,21 @@ import sys
 
 import yaml
 
-REQUIRED = {"backend/migrations/**", "backend/scripts/**",
-            "backend/data/source-store/**"}
+ALL = [
+    "backend/migrations/**",
+    "backend/scripts/**",
+    "backend/data/source-store/**",
+    # Data no service reads: check baselines (top-level *.json only) and research records.
+    "backend/data/*.json",
+    "backend/data/county-banners/**",
+    "backend/data/in-county-deep-dive/**",
+    "backend/data/in-municipal-deep-dive/**",
+    "backend/data/legislative-service/**",
+    "backend/data/legislatures/**",
+    "backend/data/office-since/**",
+    "backend/data/transition-tracker/**",
+]
+REQUIRED = set(ALL)
 CATCH_ALL = {"**", "**/*", "*", "*/**", "./**"}
 WATCHED = ["backend/**"]
 REPO = "ev-accounts"
@@ -47,8 +61,6 @@ def _svc(name, repo=f"https://github.com/EmpoweredVote/{REPO}", rootDir=None, **
     return s
 
 
-ALL = ["backend/migrations/**", "backend/scripts/**", "backend/data/source-store/**"]
-
 # (name, blueprint spec, must_be_flagged). These ARE the tests: this repo has no
 # pytest and no tests/ directory, following check-headers.py.
 CONTROLS = [
@@ -59,6 +71,9 @@ CONTROLS = [
     # The filter as it stood before source-store joined it.
     ("no_source_store", {"services": [_svc("older", paths=WATCHED,
                                            ignoredPaths=ALL[:2])]}, True),
+    # The filter as it stood before the other unread data folders joined it.
+    ("source_store_only", {"services": [_svc("older2", paths=WATCHED,
+                                             ignoredPaths=ALL[:3])]}, True),
     ("sidestep", {"services": [_svc("sneaky", paths=["backend/src/**"],
                                     ignoredPaths=ALL)]}, True),
     ("no_filter", {"services": [_svc("unfiltered")]}, True),
@@ -214,7 +229,7 @@ def main():
               " it should.")
         return 1
     print(f"{watched} {REPO} services watch {WATCHED[0]}, and every one of them ignores"
-          " migrations, scripts and data/source-store.")
+          " migrations, scripts and the data no service reads.")
     return 0
 
 

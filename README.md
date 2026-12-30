@@ -57,7 +57,7 @@ against 336 for its filtered neighbours over the same window. It has one now,
 redundant while its auto-deploy is off but kept so restoring auto-deploy cannot
 restore the bug with it.
 
-### Migrations, scripts and the source store do not trigger a build
+### Migrations, scripts and data no service reads do not trigger a build
 
 The fourteen `backend/**` services also carry:
 
@@ -69,12 +69,20 @@ The fourteen `backend/**` services also carry:
         - backend/migrations/**
         - backend/scripts/**
         - backend/data/source-store/**
+        - backend/data/*.json
+        - backend/data/county-banners/**
+        - backend/data/in-county-deep-dive/**
+        - backend/data/in-municipal-deep-dive/**
+        - backend/data/legislative-service/**
+        - backend/data/legislatures/**
+        - backend/data/office-since/**
+        - backend/data/transition-tracker/**
 ```
 
 A build is triggered when at least one changed file matches `paths` and is **not**
 matched by `ignoredPaths` — ignoring a path takes precedence over including it.
 So a commit touching a migration *and* `backend/src` still builds; one touching
-only migrations does not. None of the three is needed by a running service:
+only migrations does not. None of them is needed by a running service:
 
 - **`backend/migrations/**`** is SQL applied out of band. There is no
   `preDeployCommand` anywhere in this file and no migration step in any
@@ -86,6 +94,11 @@ only migrations does not. None of the three is needed by a running service:
   JSON records that only `backend/scripts/` reads and writes. Nothing in
   `backend/src` names it. From 23 to 30 December 2026, 278 of the 372 commits that
   triggered a build changed only this folder.
+- **The other eight `backend/data/` entries** (added 2026-12-30) are research records
+  and the baselines of our own checks. Only `backend/scripts/` and people use them.
+  `*.json` covers files directly in `backend/data/`, not in its subfolders. From 23
+  to 30 December 2026, 36 of the 109 commits that would still have triggered a
+  build touched nothing else.
 
 The first two were worth it on their own: **128 of the 361 commits touching `backend/**` in
 December 2026 — 35% — touched only these two directories**, and each one was
@@ -103,11 +116,16 @@ stale copy with nothing to show for it:
 | `src/lib/legiscan/diskHistory.ts` | `backend/data/bill-history/legiscan-corrections.tsv` |
 | `src/lib/localRecord/refresh.ts` | `backend/data/local-record/<city>/names.json` |
 | `src/lib/essentialsLegislativeService.ts` | `backend/data/local-record/cities.json` |
+| `src/lib/coverageService.ts` | `backend/data/coverage/*.yaml` |
+| `src/lib/officeholderProfiles.ts` | `backend/data/officeholder-profiles/follow-up.json` |
+| `src/lib/recordTopics/` | `backend/data/record-topics/` |
 
-`source-store/` is the one exception, because no service reads it. **If code in
-`backend/src` ever starts to read it, remove it from `ignoredPaths` first**, here
-and in `REQUIRED` in `scripts/check-blueprint-filters.py`. Otherwise the service
-keeps the copy from its last build until the next code commit, and nothing fails.
+The `backend/data/` entries in the list above are the exceptions, because no service
+reads them. **If code in `backend/src` ever starts to read one, remove it from
+`ignoredPaths` first**, here and in `REQUIRED` in `scripts/check-blueprint-filters.py`. Otherwise the service
+keeps the copy from its last build until the next code commit, and nothing fails. The ev-accounts test
+`backend/src/lib/ignoredBuildFolders.test.ts` holds a copy of this list and fails on such
+a read: change both.
 
 The tempting wider filter — "skip anything outside `backend/src`" — would cover
 63% of December's commits instead of 35%, and would silently break
@@ -218,7 +236,7 @@ production. A path left off `ignoredPaths` still deploys, so the worst case is
 a build you meant to skip. Use `paths` where the service is one subdirectory of
 a monorepo, as the ev-accounts services do, `ignoredPaths` where it is not, and
 **both together** where that subdirectory also holds files the service never
-runs — see "Migrations, scripts and the source store do not trigger a build" above.
+runs — see "Migrations, scripts and data no service reads do not trigger a build" above.
 
 ## Layout
 
